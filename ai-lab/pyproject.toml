@@ -1,0 +1,48 @@
+[project]
+name = "shop-ai"
+version = "0.1.0"
+description = "Hands-on AI developer workshop: an AI assistant for a small shop database"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "httpx>=0.27",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "python-dotenv>=1.0",
+    "langchain>=1.0",
+    "langgraph>=1.0",
+    "langchain-ollama>=1.0",
+    "langchain-groq>=1.0",
+    "mcp>=2.0",
+    "langfuse>=5.0",
+    "sqlglot>=27",
+    "numpy>=2.0",
+    "tiktoken>=0.14.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/shop_ai"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["live: needs Ollama or Groq running (deselect with -m 'not live')"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

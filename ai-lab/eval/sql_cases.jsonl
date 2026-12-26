@@ -1,0 +1,3 @@
+{"question": "How many orders are shipped?", "golden_sql": "SELECT COUNT(*) AS n FROM orders WHERE status = 'shipped'"}
+{"question": "What is the most expensive product?", "golden_sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 1"}
+{"question": "How many customers live in Cairo?", "golden_sql": "SELECT COUNT(*) AS n FROM customers WHERE city = 'Cairo'"}

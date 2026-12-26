@@ -1,0 +1,36 @@
+# Chapters 11-13: Apache Solr 10.   Start:  docker compose up -d     Stop:  docker compose down
+# Chapter 18: add the app container too (profile "app").
+services:
+  solr:
+    image: solr:10.0
+    container_name: shop-solr
+    ports:
+      - "8983:8983"
+    volumes:
+      - solr_data:/var/solr        # keeps your index when the container restarts
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8983/solr/admin/info/system > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  app:                          # start with:  docker compose --profile app up -d --build
+    profiles: ["app"]
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434   # Ollama runs on the host
+      SOLR_URL: http://solr:8983/solr
+      RAG_BACKEND: solr
+      DB_PATH: /app/data/shop.db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"                # makes that name work on Linux
+    depends_on:
+      solr:
+        condition: service_healthy
+
+volumes:
+  solr_data:

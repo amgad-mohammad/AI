@@ -1,0 +1,8 @@
+{"question": "How many days of annual leave do I get?", "must_contain": ["21"], "section": "3. Annual Leave"}
+{"question": "I lost my laptop, what should I do?", "must_contain": ["24 hours"], "section": "6. Equipment and Security"}
+{"question": "Can I work from home in my first month?", "must_contain": ["three months"], "section": "2. Remote Work"}
+{"question": "Is it allowed to go to company on Friday?", "must_contain": ["Sunday to Thursday"], "section": "1. Working Hours"}
+{"question": "Do I need a medical certificate when I am sick?", "must_contain": ["certificate"], "section": "4. Sick Leave"}
+{"question": "How long until I get my travel expenses back?", "must_contain": ["30 days"], "section": "5. Expense Reimbursement"}
+{"question": "Can I accept a gift from a supplier?", "must_contain": ["500"], "section": "7. Code of Conduct"}
+{"question": "What is the capital of France?", "must_contain": ["could not find"], "section": null}
